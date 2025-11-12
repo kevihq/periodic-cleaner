@@ -1,0 +1,34 @@
+﻿<Window x:Class="EphemeralFileManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EphemeralFileManager"
+        mc:Ignorable="d"
+        Title="Ephemeral File Manager" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="Monitored Folders" Grid.Row="0">
+            <ListView ItemsSource="{Binding MonitoredFolders}" SelectedItem="{Binding SelectedFolder}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Folder Path" DisplayMemberBinding="{Binding Path}" Width="300" />
+                        <GridViewColumn Header="Age (Days)" DisplayMemberBinding="{Binding Rule.AgeThresholdDays}" Width="100" />
+                        <GridViewColumn Header="Action" DisplayMemberBinding="{Binding Rule.Action}" Width="150" />
+                        <GridViewColumn Header="Archive Path" DisplayMemberBinding="{Binding Rule.ArchiveActionPath}" Width="200" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </GroupBox>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Add Folder" Width="100" Margin="5" Command="{Binding AddFolderCommand}" />
+            <Button Content="Edit Selected" Width="120" Margin="5" Command="{Binding EditFolderCommand}" />
+            <Button Content="Remove Selected" Width="120" Margin="5" Command="{Binding RemoveFolderCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>

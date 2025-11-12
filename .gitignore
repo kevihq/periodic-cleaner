@@ -1,0 +1,44 @@
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# User-specific files
+*.user
+*.suo
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Packages
+packages/
+
+# Roslyn
+.roslyn/
+
+# Cache and temporary files
+*.pyc
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Logs
+*.log
+
+# Environment variables
+.env*
+!/.env.example
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Private/Internal directories (excluded from public repo)
+.gemini/
+.specify/
+specs/
+GEMINI.md
